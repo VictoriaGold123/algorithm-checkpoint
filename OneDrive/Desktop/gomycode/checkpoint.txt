@@ -1,0 +1,73 @@
+ALGORITHM Sum_Distinct
+
+VAR
+    A, B : ARRAY
+    i, j : INTEGER
+    sum : INTEGER
+    found : BOOLEAN
+
+BEGIN
+    sum := 0
+
+    FOR i FROM 0 TO A.length - 1 DO
+        found := FALSE
+
+        FOR j FROM 0 TO B.length - 1 DO
+            IF A[i] = B[j] THEN
+                found := TRUE
+            END_IF
+        END_FOR
+
+        IF found = FALSE THEN
+            sum := sum + A[i]
+        END_IF
+    END_FOR
+
+    FOR i FROM 0 TO B.length - 1 DO
+        found := FALSE
+
+        FOR j FROM 0 TO A.length - 1 DO
+            IF B[i] = A[j] THEN
+                found := TRUE
+            END_IF
+        END_FOR
+
+        IF found = FALSE THEN
+            sum := sum + B[i]
+        END_IF
+    END_FOR
+
+    WRITE(sum)
+
+END
+
+PROCEDURE dot_product(v1, v2, n, VAR ps)
+
+VAR i : INTEGER
+
+BEGIN
+    ps := 0
+
+    FOR i FROM 0 TO n - 1 DO
+        ps := ps + v1[i] * v2[i]
+    END_FOR
+END
+
+
+ALGORITHM Orthogonal_Check
+
+VAR
+    v1, v2 : ARRAY
+    i, n, ps : INTEGER
+
+BEGIN
+
+    CALL dot_product(v1, v2, n, ps)
+
+    IF ps = 0 THEN
+        WRITE("Orthogonal")
+    ELSE
+        WRITE("Not Orthogonal")
+    END_IF
+
+END
